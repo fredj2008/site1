@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solution - Filtrage et Censure</title>
+    <style>
+        body {
+            background-color: #e6e9ec;
+            font-family: "Times New Roman", Times, serif;
+            margin: 0;
+            padding: 20px;
+        }
+        .document-word {
+            background-color: #ffffff;
+            max-width: 210mm; /* Largeur A4 */
+            margin: 0 auto;
+            padding: 25.4mm; /* Marges de 1 pouce */
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            line-height: 1.5;
+            color: #000;
+        }
+        h1 {
+            text-align: center;
+            font-size: 24pt;
+            color: #1a4b77;
+            border-bottom: 2px solid #1a4b77;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        h2 {
+            font-size: 18pt;
+            color: #2c3e50;
+            margin-top: 30px;
+            border-bottom: 1px solid #ccc;
+        }
+        h3 {
+            font-size: 14pt;
+            color: #2980b9;
+        }
+        .algo-block {
+            background-color: #fcfcfc;
+            border: 1px dashed #7f8c8d;
+            padding: 15px;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 11pt;
+            font-weight: bold;
+            white-space: pre-wrap;
+            margin-bottom: 10px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 25px;
+            font-size: 11pt;
+            font-family: Arial, sans-serif;
+        }
+        th, td {
+            border: 1px solid #000;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #dcdde1;
+            font-weight: bold;
+        }
+        .table-title {
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            font-size: 11pt;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        .code-python {
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 11pt;
+            white-space: pre-wrap;
+            overflow-x: auto;
+        }
+        .py-keyword { color: #569cd6; }
+        .py-function { color: #dcdcaa; }
+        .py-string { color: #ce9178; }
+        .py-comment { color: #6a9955; font-style: italic; }
+    </style>
+</head>
+<body>
+
+    <div class="document-word">
+        <h1>Solution : Filtrage et Censure d'un Message</h1>
+
+        <p><strong>Niveau :</strong> 3ème / 4ème Année<br>
+        <strong>Sujet :</strong> Manipulation des tableaux, traitement des chaînes de caractères et modularité.</p>
+
+        <h2>Partie I : Algorithme du Programme Principal</h2>
+
+        <div class="algo-block">ALGORITHME Filtrage_Message
+DEBUT
+  saisirTaille(n)
+  remplirTableau(T, n)
+  saisirMessage(ch)
+  chCensure ← censurerMessage(ch, T, n)
+  Ecrire("Message censuré : ", chCensure)
+FIN</div>
+
+        <div class="table-title">Tableau de Déclaration des Nouveaux Types (TDNT)</div>
+        <table>
+            <tr>
+                <th>Type</th>
+                <th>Structure</th>
+            </tr>
+            <tr>
+                <td>Tab</td>
+                <td>Tableau de 200 Chaîne</td>
+            </tr>
+        </table>
+
+        <div class="table-title">Tableau de Déclaration des Objets (TDO) Global</div>
+        <table>
+            <tr>
+                <th>Objet</th>
+                <th>Type / Nature</th>
+            </tr>
+            <tr>
+                <td>n</td>
+                <td>Entier</td>
+            </tr>
+            <tr>
+                <td>T</td>
+                <td>Tab</td>
+            </tr>
+            <tr>
+                <td>ch</td>
+                <td>Chaîne de caractères</td>
+            </tr>
+            <tr>
+                <td>chCensure</td>
+                <td>Chaîne de caractères</td>
+            </tr>
+            <tr>
+                <td>saisirTaille</td>
+                <td>Procédure</td>
+            </tr>
+            <tr>
+                <td>remplirTableau</td>
+                <td>Procédure</td>
+            </tr>
+            <tr>
+                <td>saisirMessage</td>
+                <td>Procédure</td>
+            </tr>
+            <tr>
+                <td>censurerMessage</td>
+                <td>Fonction</td>
+            </tr>
+        </table>
+
+
+        <h2>Partie II : Algorithmes des Modules</h2>
+
+        <h3>1. Module : saisirTaille</h3>
+        <div class="algo-block">PROCEDURE saisirTaille(@n : Entier)
+DEBUT
+  Répéter
+    Ecrire("Donner le nombre de mots interdits (5..200) : ")
+    Lire(n)
+  Jusqu'à (n >= 5) ET (n <= 200)
+FIN</div>
+
+        <div class="table-title">Tableau de Déclaration des Objets (TDO) Local</div>
+        <table>
+            <tr>
+                <th>Objet</th>
+                <th>Type / Nature</th>
+            </tr>
+            <tr>
+                <td>-</td>
+                <td>Pas d'objets locaux</td>
+            </tr>
+        </table>
+
+
+        <h3>2. Module : remplirTableau</h3>
+        <div class="algo-block">PROCEDURE remplirTableau(@T : Tab, n : Entier)
+DEBUT
+  Pour i de 0 à n - 1 Faire
+    Répéter
+      Ecrire("Donner le mot interdit n° ", i + 1, " : ")
+      Lire(T[i])
+    Jusqu'à (verif_alpha(T[i]) = VRAI) ET (verif_distincts(T, i) = VRAI)
+  Fin Pour
+FIN</div>
+
+        <div class="table-title">Tableau de Déclaration des Objets (TDO) Local</div>
+        <table>
+            <tr>
+                <th>Objet</th>
+                <th>Type / Nature</th>
+            </tr>
+            <tr>
+                <td>i</td>
+                <td>Entier</td>
+            </tr>
+            <tr>
+                <td>verif_alpha</td>
+                <td>Fonction (Définie par l'énoncé)</td>
+            </tr>
+            <tr>
+                <td>verif_distincts</td>
+                <td>Fonction (Définie par l'énoncé)</td>
+            </tr>
+        </table>
+
+
+        <h3>3. Module : saisirMessage</h3>
+        <div class="algo-block">PROCEDURE saisirMessage(@ch : Chaîne)
+DEBUT
+  Répéter
+    Ecrire("Saisir le message : ")
+    Lire(ch)
+  Jusqu'à (verif_alpha_espace(ch) = VRAI) ET (Long(ch) > 0)
+FIN</div>
+
+        <div class="table-title">Tableau de Déclaration des Objets (TDO) Local</div>
+        <table>
+            <tr>
+                <th>Objet</th>
+                <th>Type / Nature</th>
+            </tr>
+            <tr>
+                <td>verif_alpha_espace</td>
+                <td>Fonction (Suggérée par l'analyse)</td>
+            </tr>
+        </table>
+
+
+        <h3>4. Module : verifInterdit</h3>
+        <p><em>Fonction de recherche pour vérifier si un mot extrait appartient au tableau des mots interdits.</em></p>
+        <div class="algo-block">FONCTION verifInterdit(mot : Chaîne, T : Tab, n : Entier) : Booléen
+DEBUT
+  trouve ← FAUX
+  j ← 0
+  Tant que (trouve = FAUX) ET (j < n) Faire
+    Si T[j] = mot Alors
+      trouve ← VRAI
+    Sinon
+      j ← j + 1
+    Fin Si
+  Fin Tant que
+  Retourner trouve
+FIN</div>
+
+        <div class="table-title">Tableau de Déclaration des Objets (TDO) Local</div>
+        <table>
+            <tr>
+                <th>Objet</th>
+                <th>Type / Nature</th>
+            </tr>
+            <tr>
+                <td>trouve</td>
+                <td>Booléen</td>
+            </tr>
+            <tr>
+                <td>j</td>
+                <td>Entier</td>
+            </tr>
+        </table>
+
+
+        <h3>5. Module : censurerMessage</h3>
+        <p><em>Cette logique garantit que l'on extrait correctement chaque mot et que l'on restaure <b>exactement</b> tous les espaces (même s'ils sont multiples).</em></p>
+        <div class="algo-block">FONCTION censurerMessage(ch : Chaîne, T : Tab, n : Entier) : Chaîne
+DEBUT
+  msgRes ← ""
+  motActuel ← ""
+  
+  Pour i de 0 à Long(ch) - 1 Faire
+    Si ch[i] <> " " Alors
+      motActuel ← motActuel + ch[i]
+      
+      { Traitement spécial si c'est le dernier caractère du message }
+      Si i = Long(ch) - 1 Alors
+        Si verifInterdit(motActuel, T, n) = VRAI Alors
+          msgRes ← msgRes + "***"
+        Sinon
+          msgRes ← msgRes + motActuel
+        Fin Si
+      Fin Si
+      
+    Sinon
+      { Un espace est rencontré, on traite le mot accumulé s'il y en a un }
+      Si motActuel <> "" Alors
+        Si verifInterdit(motActuel, T, n) = VRAI Alors
+          msgRes ← msgRes + "***"
+        Sinon
+          msgRes ← msgRes + motActuel
+        Fin Si
+        motActuel ← ""
+      Fin Si
+      
+      { On ajoute l'espace au résultat final pour le préserver intact }
+      msgRes ← msgRes + " "
+      
+    Fin Si
+  Fin Pour
+  
+  Retourner msgRes
+FIN</div>
+
+        <div class="table-title">Tableau de Déclaration des Objets (TDO) Local</div>
+        <table>
+            <tr>
+                <th>Objet</th>
+                <th>Type / Nature</th>
+            </tr>
+            <tr>
+                <td>msgRes</td>
+                <td>Chaîne</td>
+            </tr>
+            <tr>
+                <td>motActuel</td>
+                <td>Chaîne</td>
+            </tr>
+            <tr>
+                <td>i</td>
+                <td>Entier</td>
+            </tr>
+            <tr>
+                <td>verifInterdit</td>
+                <td>Fonction</td>
+            </tr>
+        </table>
+
+
+        <h2>Partie III : Implémentation Complète en Python</h2>
+        <p><em>Le code Python respecte scrupuleusement les exigences demandées. Les fonctions prédéfinies sont déclarées ici uniquement pour que vous puissiez exécuter et tester la logique.</em></p>
+
+        <div class="code-python">
+<span class="py-keyword">from</span> numpy <span class="py-keyword">import</span> array
+
+<span class="py-comment"># --- FONCTIONS SUPPOSÉES EXISTANTES PAR L'ÉNONCÉ ---</span>
+<span class="py-keyword">def</span> <span class="py-function">verif_alpha</span>(chaine):
+    <span class="py-keyword">if</span> len(chaine) == 0:
+        <span class="py-keyword">return False</span>
+    <span class="py-keyword">for</span> i <span class="py-keyword">in range</span>(len(chaine)):
+        <span class="py-keyword">if not</span> (<span class="py-string">'A'</span> <= chaine[i] <= <span class="py-string">'Z'</span>):
+            <span class="py-keyword">return False</span>
+    <span class="py-keyword">return True</span>
+
+<span class="py-keyword">def</span> <span class="py-function">verif_alpha_espace</span>(chaine):
+    <span class="py-keyword">if</span> len(chaine) == 0:
+        <span class="py-keyword">return False</span>
+    <span class="py-keyword">for</span> i <span class="py-keyword">in range</span>(len(chaine)):
+        <span class="py-keyword">if not</span> (<span class="py-string">'A'</span> <= chaine[i] <= <span class="py-string">'Z'</span> <span class="py-keyword">or</span> chaine[i] == <span class="py-string">' '</span>):
+            <span class="py-keyword">return False</span>
+    <span class="py-keyword">return True</span>
+
+<span class="py-keyword">def</span> <span class="py-function">verif_distincts</span>(T, i):
+    trouve = <span class="py-keyword">False</span>
+    j = 0
+    <span class="py-keyword">while</span> (<span class="py-keyword">not</span> trouve) <span class="py-keyword">and</span> (j < i):
+        <span class="py-keyword">if</span> T[j] == T[i]:
+            trouve = <span class="py-keyword">True</span>
+        <span class="py-keyword">else</span>:
+            j = j + 1
+    <span class="py-keyword">return not</span> trouve
+
+
+<span class="py-comment"># --- MODULES DÉVELOPPÉS POUR LE PROBLÈME ---</span>
+<span class="py-keyword">def</span> <span class="py-function">saisirTaille</span>():
+    <span class="py-keyword">global</span> n
+    n = 0
+    <span class="py-keyword">while not</span> (5 <= n <= 200):
+        val = input(<span class="py-string">"Donner le nombre de mots interdits (5..200) : "</span>)
+        <span class="py-keyword">if</span> val.isdecimal():
+            n = int(val)
+
+<span class="py-keyword">def</span> <span class="py-function">remplirTableau</span>(T, n):
+    <span class="py-keyword">for</span> i <span class="py-keyword">in range</span>(n):
+        valide = <span class="py-keyword">False</span>
+        <span class="py-keyword">while not</span> valide:
+            T[i] = input(<span class="py-string">"Donner le mot interdit n° "</span> + str(i + 1) + <span class="py-string">" : "</span>)
+            <span class="py-keyword">if</span> verif_alpha(T[i]) <span class="py-keyword">and</span> verif_distincts(T, i):
+                valide = <span class="py-keyword">True</span>
+            <span class="py-keyword">else</span>:
+                print(<span class="py-string">"Erreur: Mot invalide ou déjà saisi !"</span>)
+
+<span class="py-keyword">def</span> <span class="py-function">saisirMessage</span>():
+    <span class="py-keyword">global</span> ch
+    valide = <span class="py-keyword">False</span>
+    <span class="py-keyword">while not</span> valide:
+        ch = input(<span class="py-string">"Saisir le message : "</span>)
+        <span class="py-keyword">if</span> verif_alpha_espace(ch) <span class="py-keyword">and</span> len(ch) > 0:
+            valide = <span class="py-keyword">True</span>
+        <span class="py-keyword">else</span>:
+            print(<span class="py-string">"Erreur: Message composé de majuscules et espaces uniquement !"</span>)
+
+<span class="py-keyword">def</span> <span class="py-function">verifInterdit</span>(mot, T, n):
+    trouve = <span class="py-keyword">False</span>
+    j = 0
+    <span class="py-keyword">while</span> (<span class="py-keyword">not</span> trouve) <span class="py-keyword">and</span> (j < n):
+        <span class="py-keyword">if</span> T[j] == mot:
+            trouve = <span class="py-keyword">True</span>
+        <span class="py-keyword">else</span>:
+            j = j + 1
+    <span class="py-keyword">return</span> trouve
+
+<span class="py-keyword">def</span> <span class="py-function">censurerMessage</span>(ch, T, n):
+    msgRes = <span class="py-string">""</span>
+    motActuel = <span class="py-string">""</span>
+    <span class="py-keyword">for</span> i <span class="py-keyword">in range</span>(len(ch)):
+        <span class="py-keyword">if</span> ch[i] != <span class="py-string">" "</span>:
+            motActuel = motActuel + ch[i]
+            <span class="py-comment"># Si on atteint le dernier caractère du message</span>
+            <span class="py-keyword">if</span> i == len(ch) - 1:
+                <span class="py-keyword">if</span> verifInterdit(motActuel, T, n) == <span class="py-keyword">True</span>:
+                    msgRes = msgRes + <span class="py-string">"***"</span>
+                <span class="py-keyword">else</span>:
+                    msgRes = msgRes + motActuel
+        <span class="py-keyword">else</span>:
+            <span class="py-comment"># Espace rencontré : on traite le mot accumulé</span>
+            <span class="py-keyword">if</span> motActuel != <span class="py-string">""</span>:
+                <span class="py-keyword">if</span> verifInterdit(motActuel, T, n) == <span class="py-keyword">True</span>:
+                    msgRes = msgRes + <span class="py-string">"***"</span>
+                <span class="py-keyword">else</span>:
+                    msgRes = msgRes + motActuel
+                motActuel = <span class="py-string">""</span>
+            
+            <span class="py-comment"># On préserve l'espace du message d'origine</span>
+            msgRes = msgRes + <span class="py-string">" "</span>
+            
+    <span class="py-keyword">return</span> msgRes
+
+<span class="py-comment"># --- PROGRAMME PRINCIPAL ---</span>
+n = 0
+ch = <span class="py-string">""</span>
+saisirTaille()
+
+<span class="py-comment"># Déclaration du tableau T selon la syntaxe numpy autorisée</span>
+T = array([<span class="py-string">""</span>] * n, dtype=<span class="py-string">'U30'</span>)
+
+remplirTableau(T, n)
+saisirMessage()
+
+chCensure = censurerMessage(ch, T, n)
+print(<span class="py-string">"Message censuré : "</span> + chCensure)
+        </div>
+    </div>
+
+</body>
+</html>
